@@ -15027,11 +15027,31 @@ data-series-index="${seriesIndex}"
 
           <div style="border-left:1px solid #333;">
             ${studentMetric("RPE", firstWeek.rpe ?? firstWeek.rir, true)}
-          </div>
 
-        </div>
+</div>
 
-        ${renderStudentLastPerformance(exercise, exerciseHistory)}
+</div>
+
+${
+  firstWeek.notes && String(firstWeek.notes).trim()
+    ? `
+      <div
+        style="
+          margin-top:7px;
+          padding-left:2px;
+          color:#888;
+          font-size:10px;
+          line-height:1.5;
+          font-style:italic;
+        "
+      >
+        ${escapeWorkoutHtml(firstWeek.notes)}
+      </div>
+    `
+    : ""
+}
+
+${renderStudentLastPerformance(exercise, exerciseHistory)}
 
         <div
           class="student-series-log"
