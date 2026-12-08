@@ -13678,7 +13678,15 @@ async function loadStudentExerciseHistory(student, workout) {
       }).filter(function(v){ return v !== null; });
 
       const load = loads.length ? Math.max.apply(null, loads) : null;
-      const avgRpe = rpes.length ? rpes.reduce(function(sum,v){ return sum+v; },0)/rpes.length : null;
+      const lastRpeLog = usable.slice().reverse().find(function(log) {
+  return log.rpe !== null &&
+    log.rpe !== undefined &&
+    log.rpe !== "";
+});
+
+const lastRpe = lastRpeLog
+  ? Number(lastRpeLog.rpe)
+  : null;
       const allSameReps = reps.length && reps.every(function(v){ return v === reps[0]; });
 
       return {
@@ -13688,7 +13696,7 @@ async function loadStudentExerciseHistory(student, workout) {
         series: usable.length,
         repsText: allSameReps ? reps[0] : reps.join("-") ,
         load: load,
-        rpe: avgRpe
+        rpe: lastRpe
       };
     }).filter(Boolean);
 
